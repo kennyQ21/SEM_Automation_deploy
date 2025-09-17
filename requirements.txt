@@ -28,6 +28,7 @@ openai==1.58.1
 sentence-transformers==3.3.1
 scikit-learn==1.5.2
 torch==2.5.1
+hdbscan
 
 # Data processing
 pandas==2.2.3

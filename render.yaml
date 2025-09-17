@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sem-automation-backend
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.4"
+      - key: ALLOWED_ORIGINS
+        value: https://semfrontend.netlify.app
+      - key: OPENAI_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: GOOGLE_ADS_DEVELOPER_TOKEN
+        sync: false  # Set manually in Render dashboard
+    healthCheckPath: /
+    autoDeploy: true

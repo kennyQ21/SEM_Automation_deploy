@@ -1,0 +1,42 @@
+# Streamlit for web interface
+streamlit==1.39.0
+
+# Core FastAPI and web server (for backend components)
+fastapi==0.115.9
+uvicorn[standard]==0.31.1
+gunicorn==21.2.0
+pydantic==2.9.0
+
+# Google Ads and AI
+google-ads==28.0.0
+google-generativeai==0.8.5
+google-api-python-client==2.126.0
+google-auth==2.29.0
+google-auth-oauthlib==1.2.0
+
+# LangChain for AI workflows
+langchain==0.3.25
+langchain-core==0.3.64
+langchain-openai==0.2.11
+langchain-community==0.3.23
+langgraph==0.2.61
+
+# OpenAI
+openai==1.58.1
+
+# Vector operations and ML
+sentence-transformers==3.3.1
+scikit-learn==1.5.2
+torch==2.5.1
+
+# Data processing
+pandas==2.2.3
+numpy==1.26.4
+beautifulsoup4==4.12.3
+requests==2.32.2
+aiohttp==3.10.10
+
+# Utilities
+python-dotenv==1.0.1
+python-multipart==0.0.12
+pyyaml==6.0.2

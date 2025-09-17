@@ -8,15 +8,19 @@ def load_config() -> dict[str, str]:
     """Load environment configuration from the .env file."""
     load_dotenv()
     
-    # Required variables for the application
     required_vars = [
-        'OPENAI_API_KEY',
-        'GOOGLE_ADS_DEVELOPER_TOKEN',
-        'GOOGLE_ADS_CONFIG_PATH'
+    'OPENAI_API_KEY',
+    'GOOGLE_ADS_DEVELOPER_TOKEN'
     ]
-    
-    # Optional variables
-    optional_vars = ['DATABASE_URL']
+
+    optional_vars = [
+        'DATABASE_URL',
+        'GOOGLE_ADS_CONFIG_PATH',
+        'GOOGLE_ADS_CLIENT_ID',
+        'GOOGLE_ADS_CLIENT_SECRET',
+        'GOOGLE_ADS_REFRESH_TOKEN',
+        'GOOGLE_ADS_CUSTOMER_ID'
+    ]
     
     config = {}
     missing = []

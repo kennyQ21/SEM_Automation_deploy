@@ -23,7 +23,20 @@ class WorkflowBuilder:
         
         # Initialize external services
         self.db_service = DatabaseService(config['database_url'])
-        self.google_ads = GoogleAdsClient(config['google_ads_config_path'])
+        # Initialize Google Ads client with environment variables if available
+        if 'google_ads_config_path' in config and config['google_ads_config_path']:
+            self.google_ads = GoogleAdsClient(config['google_ads_config_path'])
+        else:
+            # Use individual environment variables (for Render deployment)
+            import os
+            google_ads_config = {
+                'developer_token': os.getenv('GOOGLE_ADS_DEVELOPER_TOKEN'),
+                'client_id': os.getenv('GOOGLE_ADS_CLIENT_ID'),
+                'client_secret': os.getenv('GOOGLE_ADS_CLIENT_SECRET'),
+                'refresh_token': os.getenv('GOOGLE_ADS_REFRESH_TOKEN'),
+                'customer_id': os.getenv('GOOGLE_ADS_CUSTOMER_ID')
+            }
+            self.google_ads = GoogleAdsClient(google_ads_config)
         
         # Initialize all agents with real APIs
         print(f"✅ Initializing real agents with OpenAI GPT-4o-mini")
